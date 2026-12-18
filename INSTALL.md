@@ -16,6 +16,32 @@ Lis le profil conseiller validé du projet. Si tu ne le trouves pas, demande sa 
 4. Préférez-vous le SMS ou le mail et quel modèle utilisez-vous ?
 5. Quels horaires et quelles exceptions faut-il respecter ?
 
+## Option Messages sur Mac pour les visites du lendemain
+
+Si le conseiller choisit Messages sur Mac à 18 h, suis cette section en priorité. Les autres créneaux, notamment deux heures avant, suivent la procédure générale plus bas. Ne programme jamais les deux par défaut.
+
+### Préparer le Mac sans envoyer
+
+1. Vérifie la disponibilité de Codex dans ChatGPT sur Mac, d’un projet local privé, de Google Agenda en lecture, du contrôle de l’application Messages et de Python 3.9 ou ultérieur. Demande au conseiller de vérifier le transfert de SMS avec son iPhone et son numéro d’expéditeur. Ne modifie aucune autorisation à sa place. En l’absence d’un prérequis, propose un aperçu à copier manuellement et explique précisément ce qui manque.
+2. Récupère le dossier [rappel-visite-mac](https://github.com/eddy417/chatgpt-confirmation-visite/tree/main/rappel-visite-mac) du dépôt officiel `eddy417/chatgpt-confirmation-visite`. Lis [les règles Mac](https://raw.githubusercontent.com/eddy417/chatgpt-confirmation-visite/main/rappel-visite-mac/SKILL.md) et inspecte les deux scripts avant de les utiliser. Si nécessaire, propose au conseiller de télécharger le [ZIP du dépôt](https://github.com/eddy417/chatgpt-confirmation-visite/archive/refs/heads/main.zip) et de joindre le dossier extrait. Ne connecte jamais le projet privé au dépôt public.
+3. Avec son accord, copie uniquement le dossier du module dans `.agents/skills/rappel-visite-mac` du projet local. Ne remplace pas une installation personnalisée. Vérifie que le module est lisible. Exécute les tests fictifs depuis son dossier avec `python3 -B scripts/test_rappel.py`. En cas d’échec, reste en mode aperçu. Ne demande au conseiller aucune commande à saisir.
+4. Confirme les champs de l’agenda, les exclusions, la signature et le modèle. Le script prend en charge le modèle français présenté dans le guide et la signature du profil. Pour un texte différent, reste en aperçu jusqu’à adaptation du modèle et nouvel essai. Vérifie que le conseiller accepte le canal proposé par Messages (SMS, RCS ou iMessage).
+5. Simule d’abord une visite fictive avec les tests. Après accord de lecture, montre les aperçus des visites de demain dans ChatGPT uniquement. Aucune saisie dans Messages, réservation ou action externe pendant la configuration. Les données client restent privées.
+
+### Essai puis planification
+
+- Pour le premier envoi, demande au conseiller de créer une visite de test pour demain avec son propre numéro et de confirmer explicitement le texte et le numéro. Traite uniquement cette visite pendant le créneau de 18 h à 19 h. Respecte le module Mac. Attends que le conseiller confirme la réception. Si le test est impossible, reste en aperçu.
+- Sur demande, prépare **une seule** tâche locale quotidienne à 18 h, heure de Paris, nommée « Visites de demain ». Recherche une tâche existante avant de la créer. Choisis le projet local habituel et garde le même Mac. Commence par un passage planifié en aperçu. Vérifie l’accès à l’agenda et au module au moment du déclenchement. Sans confirmation de création, indique « à configurer ».
+- Fais choisir le niveau d’autonomie décrit plus bas. Après validation, adapte la consigne suivante avec les réglages exacts. Laisse le mode aperçu et le plafond zéro si une information manque. N’autorise le mode automatique que si toutes les conditions du module sont satisfaites et si l’environnement le permet. N’active jamais d’autre canal en secours.
+
+### Consigne pour la tâche locale
+
+```text
+Chaque jour à 18 h (Europe/Paris), applique le module local rappel-visite-mac. S’il est absent, arrête et préviens-moi. Lis mon agenda [compte et agenda validés] pour demain. Sélectionne uniquement mes visites [marqueur et champs convenus]. Respecte [exclusions], [signature], [modèle exact], [canaux Messages autorisés]. Mode initial aperçu, plafond de zéro envoi. Affiche le résultat ici. Toute modification du mode ou du plafond doit venir de mon accord explicite. Pour un mode d’envoi autorisé, applique les contrôles du module, la relecture immédiate de l’agenda et le journal unique avant tout clic. Aucune relance si l’état est incertain. Signale les visites ignorées et pourquoi. Ne rattrape rien après 19 h.
+```
+
+Explique comment mettre la tâche en pause ou revenir à l’aperçu. Si le Mac est endormi, fermé ou indisponible, ne garantis aucun départ. Une fois cette section suivie, ne crée aucune seconde tâche via la procédure générale.
+
 ## Procédure
 
 1. Repère les visites à venir dans la fenêtre choisie. Vérifie le fuseau, le statut, le visiteur et la dernière version de l’événement. Exclus les rendez-vous annulés, passés ou ambigus.
